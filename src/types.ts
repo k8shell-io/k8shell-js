@@ -836,9 +836,9 @@ export interface ProviderInfo {
   name: string;
 }
 export interface QueryCondition {
-  Field: string;
-  Op: string;
-  Value: Array<string> | null;
+  field: string;
+  op: string;
+  value: Array<string> | null;
 }
 export interface QueryDescriptor {
   defaultSort?: Array<QuerySort>;
