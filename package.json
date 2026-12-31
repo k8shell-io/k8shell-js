@@ -1,0 +1,55 @@
+{
+  "name": "@k8shell/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for k8shell: workspaces and sandboxes for AI agents on your own Kubernetes",
+  "keywords": [
+    "k8shell",
+    "kubernetes",
+    "sandbox",
+    "ai",
+    "agents"
+  ],
+  "homepage": "https://docs.k8shell.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k8shell-io/k8shell-js.git"
+  },
+  "license": "Apache-2.0",
+  "author": "The k8shell authors",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-types.ts",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test '.test-build/test/*.test.js'",
+    "pretest:live": "tsc -p tsconfig.test.json",
+    "test:live": "node --test .test-build/test/live.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
